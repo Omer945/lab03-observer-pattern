@@ -1,6 +1,5 @@
 /**
- * Concrete Observer that monitors the item quantity of an Order.
- * Sets shipping cost to $0 when the order has more than 5 items.
+ * Concrete Observer — sets shipping to $0 when item count > 5.
  */
 public class QuantityObserver implements OrderObserver {
 
@@ -10,11 +9,12 @@ public class QuantityObserver implements OrderObserver {
     public void update(Order order) {
         if (order.getCount() > FREE_SHIPPING_THRESHOLD) {
             order.setShippingCost(0.0);
-            System.out.println("[QuantityObserver] More than 5 items — free shipping applied!");
+            System.out.printf("[QuantityObserver] %d items > 5 — free shipping! Total: $%.2f%n",
+                order.getCount(), order.getTotalPrice());
         } else {
-            if (order.getShippingCost() != 10.0) order.setShippingCost(10.0);
-            System.out.println("[QuantityObserver] Items: " + order.getCount()
-                + " — standard shipping $10.00");
+            order.setShippingCost(10.0);
+            System.out.printf("[QuantityObserver] %d items — standard shipping $10.00. Total: $%.2f%n",
+                order.getCount(), order.getTotalPrice());
         }
     }
 }
